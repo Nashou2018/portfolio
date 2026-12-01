@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nashely's Ai portfolio</title>
+    <!-- Tailwind CSS for responsive layout and utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk for a bold, modern aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPink: '#f54298',
+                        brandBlack: '#000000',
+                        brandWhite: '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom base styles strictly adhering to #f54298, #000, and #fff */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Subtle grid background using brand pink */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(245, 66, 152, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 66, 152, 0.12) 1px, transparent 1px);
+        }
+
+        /* Custom hard-edge neo-brutalist / cyber shadow */
+        .pink-shadow {
+            box-shadow: 6px 6px 0px #f54298;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .pink-shadow:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px #f54298;
+        }
+
+        .white-shadow-btn {
+            box-shadow: 4px 4px 0px #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .white-shadow-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #ffffff;
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f54298;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-brandBlack text-brandWhite bg-grid-pattern min-h-screen flex flex-col justify-between selection:bg-brandPink selection:text-brandWhite">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full border-b-2 border-brandPink/40 bg-brandBlack/90 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-4 h-4 rounded-full bg-brandPink animate-pulse"></div>
+                <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-brandWhite">
+                    NASHELY<span class="text-brandPink">.AI</span>
+                </span>
+            </div>
+            
+            <!-- Filter Controls -->
+            <nav class="flex flex-wrap items-center gap-2" aria-label="Project Categories">
+                <button onclick="filterProjects('all')" id="btn-all" class="filter-btn active px-4 py-1.5 rounded-full text-sm font-semibold border-2 border-brandPink bg-brandPink text-brandBlack transition-all cursor-pointer">
+                    All Projects
+                </button>
+                <button onclick="filterProjects('simulation')" id="btn-simulation" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold border-2 border-brandPink text-brandWhite hover:bg-brandPink hover:text-brandBlack transition-all cursor-pointer">
+                    Simulations
+                </button>
+                <button onclick="filterProjects('site')" id="btn-site" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold border-2 border-brandPink text-brandWhite hover:bg-brandPink hover:text-brandBlack transition-all cursor-pointer">
+                    Websites
+                </button>
+                <button onclick="filterProjects('game')" id="btn-game" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold border-2 border-brandPink text-brandWhite hover:bg-brandPink hover:text-brandBlack transition-all cursor-pointer">
+                    Games
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Centered Content Area -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <div class="inline-block px-4 py-1 mb-4 rounded-full border border-brandPink bg-brandBlack text-brandPink text-xs sm:text-sm font-semibold uppercase tracking-widest">
+                Interactive Creations • Code • Design
+            </div>
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-brandWhite mb-6">
+                Nashely's <span class="text-brandPink underline decoration-brandWhite decoration-4 underline-offset-8">Ai portfolio</span>
+            </h1>
+            <p class="text-brandWhite/85 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                Welcome to my digital playground. Explore interactive physics simulations, custom web experiences, and playable browser games engineered with precision and bold design.
+            </p>
+        </section>
+
+        <!-- Centered Cards Grid -->
+        <section aria-label="Portfolio Projects" class="w-full max-w-6xl mx-auto">
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 justify-items-center">
+                <!-- Cards will be dynamically injected here by JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Notification Toast (Replaces alert() for demo links) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brandBlack border-2 border-brandPink text-brandWhite px-5 py-4 rounded-xl pink-shadow flex items-center space-x-3 max-w-sm">
+            <span class="flex-shrink-0 w-3 h-3 rounded-full bg-brandPink"></span>
+            <p id="toast-message" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full border-t-2 border-brandPink/40 bg-brandBlack py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-display font-bold text-lg text-brandWhite">Nashely's Ai portfolio</p>
+                <p class="text-sm text-brandWhite/70">Built with #f54298, #000, and #fff.</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="openAddProjectModal()" class="px-4 py-2 rounded-lg border-2 border-brandPink text-brandPink hover:bg-brandPink hover:text-brandBlack font-semibold text-sm transition-colors cursor-pointer">
+                    + Add Custom Card
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Modal to Add New Portfolio Cards Dynamically -->
+    <div id="add-modal" class="fixed inset-0 bg-brandBlack/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-brandBlack border-2 border-brandPink rounded-2xl max-w-md w-full p-6 sm:p-8 pink-shadow relative">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-display text-2xl font-bold text-brandWhite">Add Portfolio Card</h2>
+                <button onclick="closeAddProjectModal()" class="text-brandWhite hover:text-brandPink text-2xl font-bold leading-none cursor-pointer" aria-label="Close modal">&times;</button>
+            </div>
+            
+            <form id="add-project-form" onsubmit="handleAddProject(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brandPink mb-1">Project Title</label>
+                    <input type="text" id="proj-title" required placeholder="e.g., Cyber Neon Racer" class="w-full px-4 py-2.5 rounded-lg bg-brandBlack border-2 border-brandWhite/40 focus:border-brandPink text-brandWhite outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brandPink mb-1">Category</label>
+                    <select id="proj-category" class="w-full px-4 py-2.5 rounded-lg bg-brandBlack border-2 border-brandWhite/40 focus:border-brandPink text-brandWhite outline-none">
+                        <option value="simulation">Simulation</option>
+                        <option value="site">Website</option>
+                        <option value="game">Game</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brandPink mb-1">Description</label>
+                    <textarea id="proj-desc" required rows="3" placeholder="Describe what makes this project cool..." class="w-full px-4 py-2.5 rounded-lg bg-brandBlack border-2 border-brandWhite/40 focus:border-brandPink text-brandWhite outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brandPink mb-1">Site URL</label>
+                    <input type="url" id="proj-link" required placeholder="https://example.com" class="w-full px-4 py-2.5 rounded-lg bg-brandBlack border-2 border-brandWhite/40 focus:border-brandPink text-brandWhite outline-none">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-3">
+                    <button type="button" onclick="closeAddProjectModal()" class="px-4 py-2 rounded-lg border-2 border-brandWhite text-brandWhite hover:bg-brandWhite hover:text-brandBlack font-semibold text-sm transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-brandPink text-brandBlack font-bold text-sm hover:bg-brandWhite transition-colors cursor-pointer">
+                        Save Card
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Portfolio Data Array
+         * Contains curated placeholder projects with custom SVG graphics styled strictly
+         * in #f54298 (brandPink), #000000 (brandBlack), and #ffffff (brandWhite).
+         */
+        let projects = [
+            {
+                id: 1,
+                title: "Neon Gravity Sandbox",
+                category: "simulation",
+                description: "An interactive 2D orbital mechanics and particle collision simulator where you spawn black holes and watch luminous pink matter dance.",
+                link: "#simulation-gravity",
+                imageUrl: "https://placehold.co/600x360/000000/f54298?text=NEON+GRAVITY+SIM",
+                svgArt: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full bg-brandBlack" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="200" cy="120" r="85" fill="none" stroke="#f54298" stroke-width="1.5" stroke-dasharray="6 6"/>
+                        <circle cx="200" cy="120" r="55" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.6"/>
+                        <circle cx="200" cy="120" r="24" fill="#f54298"/>
+                        <circle cx="285" cy="120" r="8" fill="#ffffff"/>
+                        <circle cx="152" cy="92" r="6" fill="#f54298" stroke="#ffffff" stroke-width="2"/>
+                        <circle cx="230" cy="166" r="5" fill="#ffffff"/>
+                    </svg>
+                `
+            },
+            {
+                id: 2,
+                title: "Cyber Synth Arcade",
+                category: "game",
+                description: "Fast-paced reflex obstacle runner featuring procedural synthwave rhythms, high-score tracking, and responsive touch/keyboard controls.",
+                link: "#game-cyber-arcade",
+                imageUrl: "https://placehold.co/600x360/f54298/000000?text=CYBER+SYNTH+ARCADE",
+                svgArt: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full bg-brandBlack" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="200,45 270,185 130,185" fill="none" stroke="#f54298" stroke-width="4"/>
+                        <polygon points="200,80 245,170 155,170" fill="#f54298" fill-opacity="0.25" stroke="#ffffff" stroke-width="2"/>
+                        <line x1="40" y1="185" x2="360" y2="185" stroke="#ffffff" stroke-width="3"/>
+                        <rect x="188" y="135" width="24" height="24" rx="4" fill="#ffffff"/>
+                    </svg>
+                `
+            },
+            {
+                id: 3,
+                title: "Aether AI Studio",
+                category: "site",
+                description: "A sleek, high-contrast landing page and interactive prompt playground designed for next-generation creative AI tools.",
+                link: "#site-aether-studio",
+                imageUrl: "https://placehold.co/600x360/000000/ffffff?text=AETHER+AI+STUDIO",
+                svgArt: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full bg-brandBlack" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="65" y="40" width="270" height="160" rx="14" fill="none" stroke="#ffffff" stroke-width="3"/>
+                        <line x1="65" y1="75" x2="335" y2="75" stroke="#f54298" stroke-width="3"/>
+                        <circle cx="88" cy="58" r="5" fill="#f54298"/>
+                        <circle cx="106" cy="58" r="5" fill="#ffffff"/>
+                        <rect x="90" y="98" width="120" height="18" rx="4" fill="#f54298"/>
+                        <rect x="90" y="128" width="220" height="12" rx="4" fill="#ffffff" fill-opacity="0.8"/>
+                        <rect x="90" y="150" width="175" height="12" rx="4" fill="#ffffff" fill-opacity="0.5"/>
+                    </svg>
+                `
+            },
+            {
+                id: 4,
+                title: "Fluid Wave Matrix",
+                category: "simulation",
+                description: "Real-time ripple and wave interference simulation where cursor movements generate harmonic pink energy waves across a 3D grid.",
+                link: "#simulation-wave-matrix",
+                imageUrl: "https://placehold.co/600x360/000000/f54298?text=FLUID+WAVE+MATRIX",
+                svgArt: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full bg-brandBlack" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 30 120 Q 115 40, 200 120 T 370 120" fill="none" stroke="#f54298" stroke-width="4"/>
+                        <path d="M 30 140 Q 115 60, 200 140 T 370 140" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                        <path d="M 30 100 Q 115 20, 200 100 T 370 100" fill="none" stroke="#f54298" stroke-width="2" stroke-opacity="0.6"/>
+                    </svg>
+                `
+            },
+            {
+                id: 5,
+                title: "Pixel Tactics Chess",
+                category: "game",
+                description: "A minimalist high-contrast strategy board game with a smart AI opponent, move history, and snappy animations.",
+                link: "#game-pixel-chess",
+                imageUrl: "https://placehold.co/600x360/f54298/ffffff?text=PIXEL+TACTICS+CHESS",
+                svgArt: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full bg-brandBlack" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="120" y="40" width="80" height="80" fill="#f54298"/>
+                        <rect x="200" y="40" width="80" height="80" fill="#ffffff"/>
+                        <rect x="120" y="120" width="80" height="80" fill="#ffffff"/>
+                        <rect x="200" y="120" width="80" height="80" fill="#f54298"/>
+                        <circle cx="160" cy="80" r="18" fill="#000000"/>
+                        <circle cx="240" cy="160" r="18" fill="#000000"/>
+                    </svg>
+                `
+            },
+            {
+                id: 6,
+                title: "Prism Audio Visualizer",
+                category: "site",
+                description: "Browser-based frequency analyzer that transforms microphone input or built-in synth chords into reactive geometric art.",
+                link: "#site-prism-audio",
+                imageUrl: "https://placehold.co/600x360/000000/f54298?text=PRISM+AUDIO+VIZ",
+                svgArt: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full bg-brandBlack" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="95" y="110" width="18" height="70" rx="4" fill="#ffffff"/>
+                        <rect x="130" y="70" width="18" height="110" rx="4" fill="#f54298"/>
+                        <rect x="165" y="45" width="18" height="135" rx="4" fill="#ffffff"/>
+                        <rect x="200" y="85" width="18" height="95" rx="4" fill="#f54298"/>
+                        <rect x="235" y="55" width="18" height="125" rx="4" fill="#f54298"/>
+                        <rect x="270" y="100" width="18" height="80" rx="4" fill="#ffffff"/>
+                    </svg>
+                `
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        /**
+         * Renders the centered project cards into the DOM based on the selected category filter.
+         */
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === 'all' 
+                ? projects 
+                : projects.filter(p => p.category === currentFilter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = "w-full max-w-sm bg-brandBlack border-2 border-brandWhite rounded-2xl overflow-hidden flex flex-col justify-between pink-shadow group";
+
+                // Determine visual header (Custom crisp SVG artwork with image fallback support)
+                const mediaContent = project.svgArt 
+                    ? `<div class="w-full h-48 border-b-2 border-brandPink relative overflow-hidden flex items-center justify-center bg-brandBlack group-hover:scale-105 transition-transform duration-300">
+                         ${project.svgArt}
+                       </div>`
+                    : `<div class="w-full h-48 border-b-2 border-brandPink relative overflow-hidden bg-brandBlack">
+                         <img src="${project.imageUrl}" alt="${project.title}" onerror="this.src='https://placehold.co/600x360/000000/f54298?text=NASHELY+AI'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                       </div>`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Card Image / Graphic -->
+                        <div class="relative overflow-hidden">
+                            ${mediaContent}
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brandPink text-brandBlack border border-brandBlack">
+                                ${project.category}
+                            </span>
+                        </div>
+
+                        <!-- Card Text Content -->
+                        <div class="p-6">
+                            <h2 class="font-display text-2xl font-bold text-brandWhite mb-2 group-hover:text-brandPink transition-colors">
+                                ${escapeHTML(project.title)}
+                            </h2>
+                            <p class="text-brandWhite/85 text-sm leading-relaxed">
+                                ${escapeHTML(project.description)}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action Link -->
+                    <div class="px-6 pb-6 pt-2">
+                        <a href="${escapeHTML(project.link)}" 
+                           onclick="handleProjectLinkClick(event, '${escapeHTML(project.title)}', '${escapeHTML(project.link)}')"
+                           class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brandPink text-brandBlack font-bold text-sm tracking-wide white-shadow-btn">
+                            <span>Launch Project</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                            </svg>
+                        </a>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * Updates the active category filter and re-renders cards.
+         */
+        function filterProjects(category) {
+            currentFilter = category;
+            
+            // Update button active styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-brandPink', 'text-brandBlack');
+                btn.classList.add('text-brandWhite');
+            });
+
+            const activeBtn = document.getElementById(`btn-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-brandWhite');
+                activeBtn.classList.add('bg-brandPink', 'text-brandBlack');
+            }
+
+            renderProjects();
+        }
+
+        /**
+         * Handles clicking a card link. If it's a placeholder hash link, displays a sleek custom toast
+         * notification instead of a dead jump or browser alert(). Real URLs open normally.
+         */
+        function handleProjectLinkClick(event, title, link) {
+            if (link.startsWith('#')) {
+                event.preventDefault();
+                showToast(`Ready to launch "${title}"! Update this card's URL anytime.`);
+            }
+        }
+
+        /**
+         * Displays a non-intrusive toast message in the bottom-right corner.
+         */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        /**
+         * Modal controls for adding new custom portfolio cards directly in the browser.
+         */
+        function openAddProjectModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddProjectModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('add-project-form').reset();
+        }
+
+        function handleAddProject(event) {
+            event.preventDefault();
+            
+            const title = document.getElementById('proj-title').value.trim();
+            const category = document.getElementById('proj-category').value;
+            const description = document.getElementById('proj-desc').value.trim();
+            const link = document.getElementById('proj-link').value.trim();
+
+            const encodedTitle = encodeURIComponent(title.toUpperCase());
+            const newProject = {
+                id: Date.now(),
+                title,
+                category,
+                description,
+                link,
+                imageUrl: `https://placehold.co/600x360/000000/f54298?text=${encodedTitle}`,
+                svgArt: null
+            };
+
+            projects.unshift(newProject);
+            closeAddProjectModal();
+            filterProjects('all');
+            showToast(`Added "${title}" to Nashely's Ai portfolio!`);
+        }
+
+        /**
+         * Utility to sanitize user-input strings before rendering into HTML.
+         */
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Initialize portfolio grid on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+        });
+    </script>
+</body>
+</html>
